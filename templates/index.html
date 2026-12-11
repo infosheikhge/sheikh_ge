@@ -1518,8 +1518,29 @@ body.intro-active { overflow: hidden; }
 .sk-winter.sk-off *,.sk-winter.sk-off *::before,.sk-winter.sk-off *::after{animation:none!important}
 @media (min-width:821px){.hero-slider{min-height:640px}}
 @media (min-width:821px) and (max-height:720px){.sk-items{display:none}.sk-tag{margin:12px 0 14px}.sk-wish{margin-bottom:6px}.sk-winter{padding-top:78px}}
-@media (max-width:820px){.hero-slider{height:740px;min-height:0}
+@media (max-width:820px){.hero-slider{height:296px;min-height:0}
  .arrow{top:auto;bottom:12px;transform:none}.arrow:hover{transform:scale(1.08)}}
+/* Compact mobile hero: 740px -> 296px */
+@media (max-width:820px){
+ .sk-winter{flex-direction:row;justify-content:center;align-items:center;text-align:left;padding:35px 24px 35px;gap:8px}
+ .sk-text{flex:1 1 55%;min-width:0}
+ .sk-wish{font-size:10px;letter-spacing:0;margin:0 0 5px}
+ .sk-logo{font-size:clamp(24px,8vw,58px)}
+ .sk-line{margin:7px 0 0;transform-origin:left}
+ .sk-tag{font-size:11px;line-height:1.35;margin:7px 0;max-width:none}
+ .sk-price{justify-content:flex-start;gap:4px 8px;margin:0 0 8px}
+ .sk-cap{font-size:9px}.sk-old{font-size:22px}.sk-new{font-size:32px}
+ .sk-save{font-size:9px;padding:3px 7px}.sk-btn{font-size:10px;padding:7px 12px}
+ .sk-visual{flex:1 1 45%;width:auto;height:170px;align-self:center;min-width:0}
+ .sk-photo{width:90%;right:0;top:12%;border-width:2px;outline-offset:3px;border-radius:8px}
+ .sk-box{width:95%;bottom:10%;border-width:2px;border-radius:8px}
+ .sk-seal{width:38px;left:0;top:0}.sk-badge{width:45px;right:0;bottom:0}
+ .sk-lights{height:30px}.sk-orn{scale:.45}.sk-hill{height:25px}.sk-frame{inset:6px}
+ .hero-slider .dots{bottom:12px}.hero-slider .arrow{bottom:6px;width:28px;height:28px;font-size:13px}
+ .hero-slider .content h1{font-size:clamp(20px,5vw,32px)}
+ .hero-slider .content p{font-size:12px}
+ .hero-slider .btn-group{margin-top:12px;gap:8px}
+}
 </style>
 
 
@@ -1932,7 +1953,7 @@ function initTestimonialSlider() {
     const progressFill = document.getElementById("progressFill");
     if (!slides.length) return;
     let currentIndex = 0, slideInterval, isAutoPlaying = true;
-    const intervalDuration = 5500;
+    const intervalDuration = 7000;
     function startProgressBar() {
         if (progressFill) {
             progressFill.style.transition = 'none';
@@ -1973,7 +1994,7 @@ function initTestimonialSlider() {
     function resumeAutoplay() { if (!isAutoPlaying) { isAutoPlaying = true; startProgressBar(); slideInterval = setInterval(nextSlide, intervalDuration); } }
     if (prevBtn) prevBtn.onclick = () => { if (!isAutoPlaying) { isAutoPlaying = true; startProgressBar(); clearInterval(slideInterval); slideInterval = setInterval(nextSlide, intervalDuration); } prevSlide(); };
     if (nextBtn) nextBtn.onclick = () => { if (!isAutoPlaying) { isAutoPlaying = true; startProgressBar(); clearInterval(slideInterval); slideInterval = setInterval(nextSlide, intervalDuration); } nextSlide(); };
-    if (sliderContainer) { sliderContainer.addEventListener('mouseenter', pauseAutoplay); sliderContainer.addEventListener('mouseleave', resumeAutoplay); }
+    if (sliderContainer && matchMedia('(hover: hover) and (pointer: fine)').matches) { sliderContainer.addEventListener('mouseenter', pauseAutoplay); sliderContainer.addEventListener('mouseleave', resumeAutoplay); }
     document.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { if (prevBtn) prevBtn.onclick(); e.preventDefault(); } else if (e.key === 'ArrowRight') { if (nextBtn) nextBtn.onclick(); e.preventDefault(); } });
     let touchStartX = 0;
     if (sliderContainer) {
@@ -1984,8 +2005,18 @@ function initTestimonialSlider() {
             if (endX > touchStartX + 50 && prevBtn) prevBtn.onclick();
             resumeAutoplay();
         });
+        sliderContainer.addEventListener('touchcancel', resumeAutoplay);
     }
-    createDots(); updateSlidesAndDots(); startProgressBar(); slideInterval = setInterval(nextSlide, intervalDuration);
+    createDots(); updateSlidesAndDots();
+    function beginHeroAutoplay() {
+        clearInterval(slideInterval);
+        isAutoPlaying = true;
+        startProgressBar();
+        slideInterval = setInterval(nextSlide, intervalDuration);
+    }
+    if (document.getElementById("introOverlay") && !window.skIntroDone) {
+        document.addEventListener("DOMContentLoaded", () => setTimeout(beginHeroAutoplay, 2800));
+    } else { beginHeroAutoplay(); }
 })();
 </script>
 
