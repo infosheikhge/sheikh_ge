@@ -1435,6 +1435,94 @@ body.intro-active { overflow: hidden; }
 }
 </style>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,144,600&family=Noto+Sans+Georgian:wght@400;600;700&display=swap">
+<style>
+.sk-winter{--night:#060d1a;--deep:#12223a;--snow:#eaf3ff;--gold:#f3c969;--gold2:#b98d4a;--ruby:#c4281c;
+ position:absolute;inset:0;width:100%;height:100%;overflow:hidden;display:flex;align-items:center;gap:2vw;
+ padding:84px max(5vw,96px) 60px;box-sizing:border-box;color:var(--snow);font-family:'Noto Sans Georgian',system-ui,sans-serif;
+ background:radial-gradient(ellipse 50% 55% at 74% 55%,rgba(243,201,105,.22),transparent 70%),
+ radial-gradient(ellipse 45% 35% at 8% 105%,rgba(196,40,28,.28),transparent 70%),
+ radial-gradient(ellipse 60% 30% at 30% 0%,rgba(79,163,224,.16),transparent 70%),linear-gradient(180deg,var(--night),var(--deep))}
+.sk-winter *{box-sizing:border-box}
+.sk-winter canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.sk-hill{position:absolute;left:0;bottom:0;width:100%;height:84px;z-index:2;pointer-events:none}
+.sk-text{position:relative;z-index:4;flex:1 1 46%}
+.sk-wish{margin:0 0 14px;color:var(--gold);font-size:clamp(14px,1.6vw,21px);font-weight:600;letter-spacing:.05em;opacity:0;animation:sk-fade 1s ease .2s forwards}
+.sk-logo{margin:0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(48px,min(8.6vw,14vh),132px);line-height:1;letter-spacing:.01em}
+.sk-logo span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(16px) scale(.95);
+ animation:sk-ignite 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*110ms + 500ms)}
+.sk-logo .sk-w{background:linear-gradient(180deg,#fff 20%,#bcd4f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk-logo .sk-g{background:linear-gradient(180deg,#fff0bf,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(243,201,105,.55))}
+@keyframes sk-ignite{60%{opacity:1;filter:blur(0) drop-shadow(0 0 30px rgba(255,210,130,.95))}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes sk-fade{to{opacity:1}}
+.sk-line{width:min(300px,55%);height:2px;margin:22px 0 0;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;animation:sk-line 1.2s ease 1.8s forwards}
+@keyframes sk-line{to{transform:scaleX(1)}}
+.sk-tag{margin:18px 0 20px;max-width:30ch;font-size:clamp(15px,1.7vw,23px);line-height:1.55;opacity:0;animation:sk-fade 1.2s ease 2s forwards}
+.sk-btn{display:inline-block;position:relative;overflow:hidden;padding:15px 34px;border-radius:999px;text-decoration:none;font-weight:700;color:#2a1b05;
+ background:linear-gradient(135deg,#ffe9ae,var(--gold) 45%,var(--gold2));box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 10px 34px rgba(243,201,105,.38);opacity:0;animation:sk-fade 1s ease 2.4s forwards;transition:transform .25s,box-shadow .25s}
+.sk-btn:hover,.sk-btn:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:0 0 0 1px rgba(255,255,255,.4) inset,0 16px 44px rgba(243,201,105,.6);outline:none}
+.sk-btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:sk-shine 3.5s ease-in-out 3s infinite}
+@keyframes sk-shine{0%{left:-60%}35%,100%{left:130%}}
+.sk-visual{position:relative;z-index:3;flex:1 1 54%;align-self:stretch;min-height:340px}
+.sk-rays{position:absolute;left:50%;top:58%;width:130%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;
+ background:repeating-conic-gradient(rgba(243,201,105,.16) 0 5deg,transparent 5deg 15deg);
+ -webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);animation:sk-rot 80s linear infinite}
+@keyframes sk-rot{to{rotate:360deg}}
+.sk-pw,.sk-bw{position:absolute;inset:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sk-pw{transform:translate(calc(var(--mx,0)*-12px),calc(var(--my,0)*-9px))}
+.sk-bw{transform:translate(calc(var(--mx,0)*20px),calc(var(--my,0)*14px))}
+.sk-photo{position:absolute;top:0;right:1%;width:66%;aspect-ratio:1600/840;border-radius:18px;background:url({{ url_for('static', filename='uploads/sheikh-box-red.webp') }}) center/cover;
+ border:3px solid var(--gold);outline:1px solid rgba(243,201,105,.5);outline-offset:9px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 60px rgba(243,201,105,.18);
+ transform:rotate(4deg);opacity:0;animation:sk-photo 1.2s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
+@keyframes sk-photo{from{opacity:0;transform:translateY(40px) rotate(9deg)}to{opacity:1;transform:rotate(4deg)}}
+.sk-seal{position:absolute;top:-4%;right:64%;width:clamp(84px,9vw,128px);aspect-ratio:1;opacity:0;animation:sk-pop .9s cubic-bezier(.3,1.6,.5,1) 2.4s forwards;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+@keyframes sk-pop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+.sk-seal .ring{transform-origin:60px 60px;animation:sk-spin 24s linear infinite}
+@keyframes sk-spin{to{transform:rotate(360deg)}}
+.sk-box{position:absolute;left:0;bottom:7%;width:70%;aspect-ratio:1600/840;border-radius:18px;background:url({{ url_for('static', filename='uploads/sheikh-box-black.webp') }}) center/cover;
+ border:3px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.7),0 0 50px rgba(243,201,105,.3);opacity:0;
+ animation:sk-in 1.2s cubic-bezier(.2,.8,.2,1) 1.6s forwards,sk-float 6s ease-in-out 2.8s infinite}
+@keyframes sk-in{from{opacity:0;transform:translateY(60px) rotate(-7deg)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes sk-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(-2deg)}}
+.sk-frame{position:absolute;inset:14px;border:1px solid rgba(243,201,105,.38);border-radius:8px;z-index:5;pointer-events:none;box-shadow:inset 0 0 90px rgba(0,0,0,.4)}
+.sk-price{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 22px;margin:0 0 26px;opacity:0;animation:sk-fade 1s ease 2.3s forwards}
+.sk-col{display:flex;flex-direction:column;gap:4px}
+.sk-cap{font-size:clamp(11px,1.1vw,14px);font-weight:600;color:#9fb2cf}.sk-col.n .sk-cap{color:var(--gold)}
+.sk-old{position:relative;display:inline-block;padding:0 6px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(34px,4.4vw,62px);line-height:1;color:#dbe7fa;text-decoration:none}
+.sk-old::after{content:"";position:absolute;left:-4%;top:52%;width:108%;height:5px;background:linear-gradient(90deg,#ff5a4a,#c4281c);border-radius:3px;box-shadow:0 0 14px rgba(255,90,74,.8);rotate:-8deg;transform:scaleX(0);transform-origin:left;animation:sk-line .6s ease 3.2s forwards}
+.sk-new{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(54px,min(7vw,11vh),100px);line-height:.9;
+ background:linear-gradient(180deg,#fff3c6,var(--gold) 50%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(243,201,105,.5))}
+.sk-new small{font-size:.5em;margin-left:.08em}
+.sk-items{margin:-8px 0 20px;font-size:clamp(12px,1.25vw,15px);color:var(--gold);letter-spacing:.06em;opacity:0;animation:sk-fade 1s ease 2.2s forwards}
+.sk-save{padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#e63b2e,#8f130b);border:1px solid rgba(243,201,105,.7);font-size:clamp(12px,1.3vw,16px);font-weight:700;color:#fff;box-shadow:0 6px 18px rgba(196,40,28,.45)}
+.sk-badge{position:absolute;right:-1%;bottom:0;width:clamp(92px,10.5vw,148px);aspect-ratio:1;opacity:0;font-family:'Noto Sans Georgian',system-ui,sans-serif;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));
+ animation:sk-pop .9s cubic-bezier(.3,1.6,.5,1) 3s forwards,sk-pulse 2.6s ease-in-out 4s infinite}
+@keyframes sk-pulse{50%{scale:1.07}}
+.sk-frame i{position:absolute;width:30px;height:30px;border:3px solid var(--gold);filter:drop-shadow(0 0 6px rgba(243,201,105,.6))}
+.sk-frame i:nth-child(1){left:-2px;top:-2px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.sk-frame i:nth-child(2){right:-2px;top:-2px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.sk-frame i:nth-child(3){left:-2px;bottom:-2px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.sk-frame i:nth-child(4){right:-2px;bottom:-2px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.sk-orn{position:absolute;top:0;z-index:5;transform-origin:50% 0;animation:sk-swing var(--d) ease-in-out var(--dl) infinite alternate;pointer-events:none}
+@keyframes sk-swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.sk-lights{position:absolute;top:0;left:0;width:100%;height:70px;z-index:5;pointer-events:none}
+.sk-bulb{animation:sk-tw 1.8s ease-in-out infinite alternate}
+@keyframes sk-tw{from{opacity:.3}to{opacity:1}}
+@media (max-width:820px){
+ .sk-winter{flex-direction:column;justify-content:flex-start;text-align:center;padding:92px 6vw 64px}
+ .sk-text{flex:none}.sk-line{margin-inline:auto;transform-origin:center}.sk-tag{margin-inline:auto}
+ .sk-logo{font-size:clamp(56px,17vw,110px)} .sk-price{justify-content:center}.sk-visual{width:100%;flex:none;height:250px;min-height:0}.sk-items{display:none}.sk-old{font-size:30px}.sk-new{font-size:54px}.sk-save{font-size:11px;padding:6px 11px}.sk-price{gap:6px 12px;margin-bottom:18px}.sk-btn{padding:12px 28px}.sk-badge{right:2%;bottom:-2%}.sk-photo{width:66%}.sk-box{width:78%}.sk-seal{right:auto;left:4%}
+ .sk-orn.l{display:none}}
+@media (prefers-reduced-motion:reduce){.sk-winter *{animation:none!important;opacity:1!important;filter:none}.sk-photo{transform:rotate(4deg)!important}.sk-box{transform:rotate(-3deg)!important}.sk-btn::after{display:none}}
+
+.sk-winter.sk-off *,.sk-winter.sk-off *::before,.sk-winter.sk-off *::after{animation:none!important}
+@media (min-width:821px){.hero-slider{min-height:640px}}
+@media (min-width:821px) and (max-height:720px){.sk-items{display:none}.sk-tag{margin:12px 0 14px}.sk-wish{margin-bottom:6px}.sk-winter{padding-top:78px}}
+@media (max-width:820px){.hero-slider{height:740px;min-height:0}
+ .arrow{top:auto;bottom:12px;transform:none}.arrow:hover{transform:scale(1.08)}}
+</style>
+
+
 <!-- INTRO SPLASH SCREEN -->
 <div class="intro-overlay" id="introOverlay">
     <div class="intro-content">
@@ -1454,18 +1542,39 @@ body.intro-active { overflow: hidden; }
 <section class="hero-slider">
     <div class="slides-container">
 
-        <!-- სლაიდი 1 -->
-        <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1518684079-3c830dcef090');">
-            <div class="overlay"></div>
-            <div class="content">
-                <h1>აღმოაჩინე <span>Sheikh.ge</span></h1>
-                <p>პრემიუმ პროდუქტები, დახვეწილი გემოვნებისთვის</p>
-                <div class="btn-group">
-                    <a href="{{ url_for('shop') }}" class="btn-gold">მაღაზია</a>
-                    <a href="{{ url_for('about') }}" class="btn-outline">ჩვენს შესახებ</a>
-                </div>
-            </div>
-        </div>
+        <!-- სლაიდი 1 - ახალწლის ანიმაცია -->
+<div class="slide active sk-slide">
+<div class="sk-winter sk-off" id="skWinter">
+ <canvas></canvas>
+ <div class="sk-frame"><i></i><i></i><i></i><i></i></div>
+ <svg class="sk-lights" id="skLights" viewBox="0 0 1000 70" preserveAspectRatio="none"></svg>
+ <svg class="sk-hill" viewBox="0 0 1000 84" preserveAspectRatio="none"><defs><linearGradient id="skSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe9fb"/><stop offset="1" stop-color="#5873a0"/></linearGradient></defs>
+  <path d="M0 50 Q120 14 260 40 T520 34 T780 38 T1000 22 V84 H0Z" fill="url(#skSnow)" opacity=".95"/></svg>
+ <div class="sk-text">
+  <p class="sk-wish">გილოცავთ ახალ 2027 წელს!</p>
+  <h1 class="sk-logo" aria-label="sheikh.ge"><span class="sk-w" style="--i:0">s</span><span class="sk-w" style="--i:1">h</span><span class="sk-w" style="--i:2">e</span><span class="sk-w" style="--i:3">i</span><span class="sk-w" style="--i:4">k</span><span class="sk-w" style="--i:5">h</span><span class="sk-g" style="--i:6">.</span><span class="sk-g" style="--i:7">g</span><span class="sk-g" style="--i:8">e</span></h1>
+  <div class="sk-line"></div>
+  <p class="sk-tag">შამფურების ნაკრებები — საახალწლო საჩუქარი და სუფრის სითბო</p>
+  <p class="sk-items">შამფურები ✦ დანები ✦ ჭიქები ✦ ფლაკონი</p>
+  <div class="sk-price"><div class="sk-col"><span class="sk-cap">ძველი ფასი</span><s class="sk-old" aria-label="ძველი ფასი 450 ლარი">450 ₾</s></div><div class="sk-col n"><span class="sk-cap">ახალი ფასი</span><span class="sk-new" aria-label="ფასი 400 ლარი">400<small>₾</small></span></div><span class="sk-save">დაზოგე 50 ₾</span></div>
+  <a class="sk-btn" href="{{ url_for('shop') }}">კოლექციის ნახვა</a>
+ </div>
+ <div class="sk-visual">
+  <div class="sk-rays"></div>
+  <div class="sk-pw"><div class="sk-photo"></div>
+   <svg class="sk-seal" viewBox="0 0 120 120"><defs><radialGradient id="skSeal" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff0bf"/><stop offset=".6" stop-color="#f3c969"/><stop offset="1" stop-color="#a97a2c"/></radialGradient><path id="skCirc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+    <circle cx="60" cy="60" r="58" fill="url(#skSeal)"/><circle cx="60" cy="60" r="30" fill="none" stroke="#6b4a12" stroke-width="1" opacity=".6"/>
+    <g class="ring"><text font-size="9.5" font-weight="700" fill="#3a2506"><textPath href="#skCirc" textLength="268" lengthAdjust="spacing">ბედნიერი ახალი წელი ✦ გილოცავთ ✦</textPath></text></g>
+    <text x="60" y="68" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600" font-size="23" fill="#3a2506">2027</text></svg></div>
+  <div class="sk-bw"><div class="sk-box" role="img" aria-label="შამფურების ნაკრები შავი ხავერდით"></div>
+  <svg class="sk-badge" viewBox="0 0 120 120"><defs><radialGradient id="skRuby" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#ff6a58"/><stop offset=".55" stop-color="#d12a1c"/><stop offset="1" stop-color="#7d0f08"/></radialGradient></defs>
+   <polygon id="skBurst" fill="url(#skRuby)" stroke="#f3c969" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="43" fill="none" stroke="#f3c969" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/>
+   <text x="60" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9ae">ფასდაკლება</text>
+   <text x="60" y="78" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600" font-size="30" fill="#fff">-50₾</text></svg></div>
+ </div>
+</div>
+</div>
+
 
         <!-- სლაიდი 2 - Sheikh.ge + Smart Express (შენი ფოტო) -->
         <div class="slide" style="background-image:url('{{ url_for("static", filename="uploads/Gemini_Generated_Image_ryauwxryauwxryau.jpg") }}');">
@@ -1505,9 +1614,7 @@ body.intro-active { overflow: hidden; }
     <div class="wave-divider"></div>
 </div>
 
-<!-- ============================================================ -->
 <!-- CATEGORIES DROPDOWN SECTION -->
-<!-- ============================================================ -->
 <div class="categories-section">
     <div class="categories-header">
         <h2>კატეგორიები</h2>
@@ -1634,6 +1741,62 @@ body.intro-active { overflow: hidden; }
 </section>
 
 <script>
+(function(){
+ var root=document.getElementById('skWinter'); if(!root) return;
+ var NS='http://www.w3.org/2000/svg',uid=Math.random().toString(36).slice(2,6);
+ var cols=[['#e63b2e','#7d0f08'],['#f3c969','#9a6a1c'],['#4fa3e0','#133f73'],['#e63b2e','#7d0f08'],['#f3c969','#9a6a1c'],['#c9d6ea','#5b6f8f'],['#e63b2e','#7d0f08'],['#4fa3e0','#133f73'],['#f3c969','#9a6a1c']];
+ var xs=[5,16,27,39,53,70,79,88,95],len=[16,34,18,24,70,26,38,22,40],sz=[32,36,30,34,44,52,38,50,36];
+ xs.forEach(function(x,i){
+  var c=cols[i],s=sz[i],L=len[i],cy=L+10+s/2,h=L+s+16,id='g'+uid+i,tear=i%3===1,d=document.createElement('div');
+  d.className='sk-orn'+(L>60?' l':'');d.style.left=x+'%';d.style.setProperty('--d',(2.8+i%3*.7)+'s');d.style.setProperty('--dl',(-i*.6)+'s');
+  var body=tear?'<path d="M'+s/2+' '+(L+10)+' C'+s*1.05+' '+(L+10+s*.5)+' '+s*.95+' '+(L+10+s*1.1)+' '+s/2+' '+(L+10+s*1.1)+' C'+s*.05+' '+(L+10+s*1.1)+' '+(-s*.05)+' '+(L+10+s*.5)+' '+s/2+' '+(L+10)+'Z" fill="url(#'+id+')"/>'
+   :'<circle cx="'+s/2+'" cy="'+cy+'" r="'+s/2+'" fill="url(#'+id+')"/><path d="M'+s*.1+' '+cy+' Q'+s/2+' '+(cy+s*.28)+' '+s*.9+' '+cy+'" stroke="#f3c969" stroke-width="2" fill="none" opacity=".85"/><path d="M'+s*.2+' '+(cy-s*.28)+' Q'+s/2+' '+(cy-s*.05)+' '+s*.8+' '+(cy-s*.28)+'" stroke="#fff" stroke-width="1" fill="none" opacity=".4"/>';
+  d.innerHTML='<svg width="'+s+'" height="'+(h+s*.2)+'" viewBox="0 0 '+s+' '+(h+s*.2)+'" style="overflow:visible"><defs><radialGradient id="'+id+'" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></radialGradient></defs>'+
+   '<line x1="'+s/2+'" y1="0" x2="'+s/2+'" y2="'+L+'" stroke="#d9b866" stroke-width="1.2"/><rect x="'+(s/2-5.5)+'" y="'+L+'" width="11" height="10" rx="2" fill="#f3c969" stroke="#9a6a1c" stroke-width=".6"/>'+
+   '<g style="filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))">'+body+'</g></svg>';
+  root.appendChild(d);
+ });
+ var Ls=document.getElementById('skLights'),p=document.createElementNS(NS,'path');
+ p.setAttribute('d','M0 6 Q125 52 250 14 T500 14 T750 14 T1000 6');p.setAttribute('fill','none');p.setAttribute('stroke','#3a4a63');p.setAttribute('stroke-width','1.5');
+ Ls.appendChild(p);var tl=p.getTotalLength(),lc=['#f3c969','#ff5a4a','#7fd0ff','#fff3c4'];
+ for(var i=0;i<30;i++){var pt=p.getPointAtLength(tl*(i+.5)/30),b=document.createElementNS(NS,'circle');
+  b.setAttribute('cx',pt.x);b.setAttribute('cy',pt.y+5);b.setAttribute('r',4.5);b.setAttribute('fill',lc[i%4]);b.setAttribute('class','sk-bulb');
+  b.style.animationDelay=(-i*.23)+'s';b.style.filter='drop-shadow(0 0 5px '+lc[i%4]+')';Ls.appendChild(b);}
+ var bp=[];for(var k=0;k<32;k++){var a=k/32*6.2832,r=k%2?50:58;bp.push((60+r*Math.cos(a)).toFixed(1)+','+(60+r*Math.sin(a)).toFixed(1))}
+ document.getElementById('skBurst').setAttribute('points',bp.join(' '));
+ /* pointer parallax */
+ if(matchMedia('(hover:hover)').matches){
+  root.addEventListener('pointermove',function(e){var r=root.getBoundingClientRect();
+   root.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));root.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3));});
+  root.addEventListener('pointerleave',function(){root.style.setProperty('--mx',0);root.style.setProperty('--my',0);});}
+ /* snow + glitter, paused when slide is off-screen */
+ var cv=root.querySelector('canvas'),ctx=cv.getContext('2d'),W,H,fl=[],gl=[],sh=null,raf,run=false,
+ reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function size(){var dpr=Math.min(devicePixelRatio||1,2);W=root.clientWidth;H=root.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function flake(t){var r=Math.random()*2.8+.7;return{x:Math.random()*W,y:t?-10:Math.random()*H,r:r,v:r*.28+.35,dr:Math.random()*6.28,a:Math.random()*.5+.4}}
+ function star(x,y,r,a){ctx.fillStyle='rgba(255,226,154,'+a+')';ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.quadraticCurveTo(x,y,x,y+r);ctx.quadraticCurveTo(x,y,x-r,y);ctx.quadraticCurveTo(x,y,x,y-r);ctx.fill()}
+ function init(){size();fl=[];gl=[];for(var i=0;i<Math.min(150,W/8);i++)fl.push(flake(false));
+  for(var j=0;j<28;j++)gl.push({x:Math.random()*W,y:Math.random()*H*.9,r:Math.random()*6+3,ph:Math.random()*6.28,sp:Math.random()*.03+.01})}
+ function frame(){ctx.clearRect(0,0,W,H);
+  gl.forEach(function(g){g.ph+=g.sp;var a=Math.max(0,Math.sin(g.ph));star(g.x,g.y,g.r*a,a*.95)});
+  if(!reduce&&!sh&&Math.random()<.004)sh={x:W*(.4+Math.random()*.6),y:Math.random()*H*.3,l:0};
+  if(sh){sh.x-=9;sh.y+=4.5;sh.l++;var sg=ctx.createLinearGradient(sh.x,sh.y,sh.x+90,sh.y-45);sg.addColorStop(0,'rgba(255,240,190,.95)');sg.addColorStop(1,'rgba(255,240,190,0)');
+   ctx.strokeStyle=sg;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sh.x,sh.y);ctx.lineTo(sh.x+90,sh.y-45);ctx.stroke();if(sh.l>60)sh=null}
+  fl.forEach(function(f,i){if(!reduce){f.y+=f.v;f.dr+=.012;f.x+=Math.sin(f.dr)*.5}
+   if(f.y>H+10){fl[i]=flake(true);return}
+   ctx.beginPath();ctx.fillStyle='rgba(234,243,255,'+f.a+')';ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill()});
+  if(run&&!reduce)raf=requestAnimationFrame(frame)}
+ function start(){if(!run){run=true;frame()}}function stop(){run=false;cancelAnimationFrame(raf)}
+ init();
+ var slide=root.closest('.slide'),intro=document.getElementById('introOverlay');
+ function sync(){var on=!!slide&&slide.classList.contains('active')&&(!intro||window.skIntroDone===true);root.classList.toggle('sk-off',!on);on?start():stop()}
+ window.skSync=sync;sync();if(slide)new MutationObserver(sync).observe(slide,{attributes:true,attributeFilter:['class']});
+ addEventListener('resize',function(){stop();init();sync()});
+})();
+</script>
+
+
+<script>
 // Particles
 function createParticles() {
     const container = document.getElementById('introParticles');
@@ -1658,6 +1821,8 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(function() {
         introOverlay.classList.add('fade-out');
         body.classList.remove('intro-active');
+        window.skIntroDone = true;
+        if (window.skSync) window.skSync();
         setTimeout(function() {
             if (introOverlay.parentNode) introOverlay.style.display = 'none';
         }, 800);
