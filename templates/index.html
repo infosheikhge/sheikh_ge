@@ -1471,7 +1471,7 @@ body.intro-active { overflow: hidden; }
 .sk-pw,.sk-bw{position:absolute;inset:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .sk-pw{transform:translate(calc(var(--mx,0)*-12px),calc(var(--my,0)*-9px))}
 .sk-bw{transform:translate(calc(var(--mx,0)*20px),calc(var(--my,0)*14px))}
-.sk-photo{position:absolute;top:0;right:1%;width:66%;aspect-ratio:1600/840;border-radius:18px;background:url('https://res.cloudinary.com/m5gbywvy/image/upload/v1790935067/sheikh_ge/products/main/zwetewblpetpcfwse9nt.jpg') center/cover;
+.sk-photo{position:absolute;top:0;right:1%;width:66%;aspect-ratio:1600/840;border-radius:18px;background:url('https://res.cloudinary.com/m5gbywvy/image/upload/v1792821602/sheikh_ge/products/main/uiez5xu4mfjoqpagkzw0.jpg') center/cover;
  border:3px solid var(--gold);outline:1px solid rgba(243,201,105,.5);outline-offset:9px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 60px rgba(243,201,105,.18);
  transform:rotate(4deg);opacity:0;animation:sk-photo 1.2s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
 @keyframes sk-photo{from{opacity:0;transform:translateY(40px) rotate(9deg)}to{opacity:1;transform:rotate(4deg)}}
@@ -1685,8 +1685,10 @@ body.intro-active { overflow: hidden; }
         {% for product in products %}
         <div class="product-card">
             <div class="product-image">
-                <img src="https://res.cloudinary.com/m5gbywvy/image/upload/v1790935067/sheikh_ge/products/main/zwetewblpetpcfwse9nt.jpg"
-     alt="{{ product.name }}">
+                {% set image = product.image | trim if product.image else '' %}
+                <img src="{{ image if image.startswith(('https://', 'http://', '//', 'data:image/')) else url_for('static', filename=image) if image else 'https://placehold.co/400x270?text=Luxury' }}"
+                     alt="{{ product.name }}" loading="lazy"
+                     onerror="this.onerror=null;this.src='https://placehold.co/400x270?text=Luxury';">
                 <div class="image-overlay"></div>
                 {% if product.is_new %}<span class="badge">NEW</span>{% endif %}
             </div>
