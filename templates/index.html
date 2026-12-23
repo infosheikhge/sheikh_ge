@@ -872,6 +872,15 @@ body.intro-active { overflow: hidden; }
     font-size: 1.1rem;
 }
 
+.price .old-price {
+    color: #dc2626;
+    text-decoration: line-through;
+    text-decoration-color: #dc2626;
+    font-size: 0.8em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
 .view-link {
     background: transparent;
     border: 1.5px solid var(--gold);
@@ -1699,7 +1708,7 @@ body.intro-active { overflow: hidden; }
                 <h3>{{ product.name }}</h3>
                 <p class="product-description">{{ product.description|truncate(55) }}</p>
                 <div class="product-bottom">
-                    <span class="price">₾{{ "%.2f"|format(product.price) }}</span>
+                    <span class="price">{% if product.old_price is not none and product.old_price > product.price %}<del class="old-price">₾{{ "%.2f"|format(product.old_price) }}</del> {% endif %}₾{{ "%.2f"|format(product.price) }}</span>
                     <a href="{{ url_for('product', product_id=product.id) }}" class="view-link">ნახვა</a>
                 </div>
             </div>
