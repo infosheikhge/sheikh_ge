@@ -727,6 +727,15 @@
 .product-card-grid {
     animation: fadeIn 0.5s ease forwards;
 }
+.product-price-grid .old-price,
+.list-price .old-price {
+    color: #dc2626;
+    text-decoration: line-through;
+    font-size: 0.8em;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-right: 4px;
+}
 </style>
 
 <div class="shop-page">
@@ -799,7 +808,7 @@ alt="{{ product.name }}">                            <div class="image-overlay">
                             <h3 class="product-name-grid">{{ product.name }}</h3>
                             <p class="product-description-grid">{{ product.description|truncate(60) }}</p>
                             <div class="product-bottom-grid">
-                                <span class="product-price-grid">₾{{ "%.2f"|format(product.price) }}</span>
+                                <span class="product-price-grid">{% if product.old_price is defined and product.old_price is not none and product.old_price > product.price %}<del class="old-price">₾{{ "%.2f"|format(product.old_price) }}</del> {% endif %}₾{{ "%.2f"|format(product.price) }}</span>
                                 <a href="{{ url_for('product', product_id=product.id) }}" class="view-details-link">🔍 ნახვა</a>
                             </div>
                         </div>
