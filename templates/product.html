@@ -191,6 +191,15 @@
     font-weight: normal;
 }
 
+.product-price-luxury .old-price-luxury {
+    color: #dc2626;
+    font-size: 0.55em;
+    font-weight: 500;
+    text-decoration: line-through;
+    text-decoration-color: #dc2626;
+    white-space: nowrap;
+}
+
 /* Short Description */
 .short-desc-luxury {
     background: linear-gradient(135deg, rgba(212,175,55,0.05), rgba(212,175,55,0.02));
@@ -741,10 +750,10 @@
             <h1 class="product-title-luxury">{{ product.name }}</h1>
 
             <div class="product-price-luxury">
-                ₾{{ "%.2f"|format(product.price) }}
-                {% if product.old_price %}
-                <small><del>₾{{ "%.2f"|format(product.old_price) }}</del></small>
+                {% if product.old_price is defined and product.old_price is not none and product.old_price > product.price %}
+                <del class="old-price-luxury">₾{{ "%.2f"|format(product.old_price) }}</del>
                 {% endif %}
+                ₾{{ "%.2f"|format(product.price) }}
             </div>
 
             {% if product.short_description %}
