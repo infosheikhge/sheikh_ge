@@ -1,3 +1,4 @@
+
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 from flask_login import UserMixin
@@ -31,6 +32,7 @@ class Product(db.Model):
     name = db.Column(db.String(200), nullable=False)
     description = db.Column(db.Text, nullable=False)
     price = db.Column(db.Float, nullable=False)
+    old_price = db.Column(db.Float, nullable=True)
     image = db.Column(db.String(200), default='uploads/default.jpg')
     category_id = db.Column(db.Integer, db.ForeignKey('category.id'), nullable=False)
     is_new = db.Column(db.Boolean, default=False)
