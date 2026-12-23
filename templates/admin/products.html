@@ -705,6 +705,15 @@ body {
     font-weight: 600;
 }
 
+.product-price .old-price {
+    color: #dc2626;
+    text-decoration: line-through;
+    text-decoration-color: #dc2626;
+    font-size: 0.85em;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
 /* Images Count Badge */
 .images-count {
     display: inline-flex;
@@ -1180,7 +1189,12 @@ body {
                         </div>
 
                         <div class="form-group">
-                            <label for="price">ფასი (₾) *</label>
+                            <label for="old_price">ძველი ფასი (₾) — არასავალდებულო</label>
+                            <input type="number" id="old_price" name="old_price" step="0.01" min="0" placeholder="0.00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="price">მიმდინარე ფასი (₾) *</label>
                             <input type="number" id="price" name="price" step="0.01" required placeholder="0.00">
                         </div>
 
@@ -1322,7 +1336,7 @@ body {
 </td>
                         <td class="product-name">{{ product.name }}</td>
                         <td>{{ product.category.name if product.category else '—' }}</td>
-                        <td class="product-price">₾{{ "%.2f"|format(product.price) }}</td>
+                        <td class="product-price">{% if product.old_price is defined and product.old_price is not none and product.old_price > product.price %}<del class="old-price">₾{{ "%.2f"|format(product.old_price) }}</del> {% endif %}₾{{ "%.2f"|format(product.price) }}</td>
                         <td>{{ product.description|truncate(50) }}</td>
                         <td>
                             <span class="images-count">
