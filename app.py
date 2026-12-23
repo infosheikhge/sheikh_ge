@@ -9,6 +9,7 @@ from werkzeug.utils import secure_filename
 from datetime import datetime
 import base64
 from functools import wraps
+from math import isfinite
 
 # Import db and models
 from models import db, User, Category, Product, ProductImage, Order, OrderItem, \
@@ -911,7 +912,15 @@ def admin_products():
 def add_product():
     name = request.form.get('name')
     description = request.form.get('description')
-    price = float(request.form.get('price'))
+    try:
+        price = float(request.form.get('price', ''))
+        old_price_raw = request.form.get('old_price', '').strip()
+        old_price = float(old_price_raw) if old_price_raw else None
+        if not isfinite(price) or price < 0 or (old_price is not None and (not isfinite(old_price) or old_price <= price)):
+            raise ValueError
+    except (ValueError, TypeError):
+        flash('მიუთითეთ სწორი ფასი. ძველი ფასი მიმდინარე ფასზე მეტი უნდა იყოს.', 'error')
+        return redirect(url_for('admin_products'))
     category_id = int(request.form.get('category_id'))
 
     image = request.files.get('image')
@@ -929,6 +938,7 @@ def add_product():
         name=name,
         description=description,
         price=price,
+        old_price=old_price,
         category_id=category_id,
         image=image_path
     )
@@ -961,7 +971,17 @@ def edit_product(product_id):
     if request.method == 'POST':
         product.name = request.form.get('name')
         product.description = request.form.get('description')
-        product.price = float(request.form.get('price'))
+        try:
+            price = float(request.form.get('price', ''))
+            old_price_raw = request.form.get('old_price')
+            old_price = product.old_price if old_price_raw is None else (float(old_price_raw.strip()) if old_price_raw.strip() else None)
+            if not isfinite(price) or price < 0 or (old_price is not None and (not isfinite(old_price) or old_price <= price)):
+                raise ValueError
+        except (ValueError, TypeError):
+            flash('მიუთითეთ სწორი ფასი. ძველი ფასი მიმდინარე ფასზე მეტი უნდა იყოს.', 'error')
+            return redirect(url_for('edit_product', product_id=product.id))
+        product.price = price
+        product.old_price = old_price
         product.category_id = int(request.form.get('category_id'))
 
         image = request.files.get('image')
