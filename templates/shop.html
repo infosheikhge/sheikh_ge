@@ -797,10 +797,12 @@
                     {% for product in products %}
                     <div class="product-card-grid" data-product-id="{{ product.id }}" data-product-name="{{ product.name|lower }}" data-product-category="{{ product.category.id if product.category else '' }}" data-product-price="{{ product.price }}">
                         <div class="product-image-wrapper">
+
 <img class="product-image-grid"
-     src="{{ url_for('static', filename='uploads/' ~ product.image) if product.image else url_for('static', filename='images/no-image.jpg') }}"
+     src="{{ product.image | image_url }}"
      alt="{{ product.name }}"
-     loading="lazy">                        <div class="image-overlay"></div>
+     loading="lazy">
+                     <div class="image-overlay"></div>
                             {% if product.is_new %}<span class="product-badge">✨ NEW</span>{% endif %}
                             {% if product.price > 500 %}<span class="product-badge luxury">👑 LUXURY</span>{% endif %}
                         </div>
